@@ -6,7 +6,7 @@
   <title>Влад Петров — карьерный консультант</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -15,17 +15,13 @@
           fontFamily: {
             serif: ['Playfair Display', 'Georgia', 'serif'],
             sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['Space Mono', 'monospace'],
           },
           colors: {
             accent: '#C4501B',
-            'accent-light': '#E8764A',
             dark: '#0A0A0A',
             muted: '#6B6B6B',
-          },
-          fontSize: {
-            'display': ['clamp(3.5rem, 10vw, 9rem)', { lineHeight: '0.9', letterSpacing: '-0.03em' }],
-            'heading': ['clamp(2rem, 5vw, 4rem)', { lineHeight: '1.05', letterSpacing: '-0.02em' }],
-            'subheading': ['clamp(1.25rem, 2.5vw, 1.75rem)', { lineHeight: '1.3' }],
+            warm: '#F5F0EB',
           },
         },
       },
@@ -39,328 +35,386 @@
       }
     }
 
+    ::selection {
+      background: #C4501B;
+      color: white;
+    }
+
     .label {
       font-family: 'Inter', sans-serif;
-      font-size: 0.6875rem;
+      font-size: 0.625rem;
       font-weight: 500;
-      letter-spacing: 0.15em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: #6B6B6B;
     }
 
-    .divider {
-      width: 100%;
-      height: 1px;
-      background: #E0E0E0;
+    .card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease;
     }
-
-    .card-hover {
-      transition: transform 200ms ease, box-shadow 200ms ease;
-    }
-    .card-hover:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    .card:hover {
+      transform: scale(0.985);
     }
 
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    ::selection {
-      background: #C4501B;
-      color: white;
+    .text-outline {
+      -webkit-text-stroke: 1.5px #0A0A0A;
+      color: transparent;
+    }
+
+    .arrow-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      transition: gap 0.2s ease;
+    }
+    .arrow-link:hover {
+      gap: 0.5rem;
     }
   </style>
 </head>
 
-<body class="bg-white text-dark font-sans antialiased">
+<body class="bg-neutral-200/50 text-dark font-sans antialiased">
 
-  <!-- NAV -->
-  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-      <span class="label tracking-widest text-dark">Влад Петров</span>
-      <a href="https://t.me/vladpetrov" target="_blank" rel="noopener noreferrer"
-         class="label tracking-widest text-dark hover:text-accent transition-colors duration-200 cursor-pointer">
-        Записаться ↗
-      </a>
-    </div>
-    <div class="divider"></div>
-  </nav>
+  <!-- GRID WRAPPER -->
+  <div class="max-w-7xl mx-auto px-3 sm:px-4 py-3 sm:py-4">
 
-  <!-- HERO -->
-  <section class="min-h-screen flex flex-col justify-end px-4 sm:px-6 lg:px-8 pb-16 pt-32 max-w-7xl mx-auto">
-    <div class="reveal">
-      <p class="label mb-6">Карьерный консультант — Москва, 2026</p>
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-0 items-end">
-        <div class="lg:col-span-9">
-          <h1 class="font-serif font-900 text-display tracking-tight text-dark">
-            Влад<br>Петров
+    <!-- ROW 1: HERO -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mb-3 sm:mb-4 reveal">
+
+      <!-- Card 1: Name - tall, dark -->
+      <div class="card bg-dark text-white p-6 sm:p-8 flex flex-col justify-between min-h-[420px] md:min-h-[520px]">
+        <div class="flex justify-between items-start">
+          <span class="label text-white/40">Карьерный консультант</span>
+          <span class="label text-white/40">Москва</span>
+        </div>
+        <div>
+          <p class="label text-white/40 mb-3">Помогаю найти работу, от которой не тошнит</p>
+          <h1 class="font-serif font-900 text-5xl sm:text-6xl lg:text-7xl leading-[0.85] tracking-tight">
+            ВЛАД<br>ПЕТР<span class="text-accent">О</span>В
           </h1>
         </div>
-        <div class="lg:col-span-3 lg:pb-4">
-          <p class="font-serif italic text-subheading text-muted leading-snug">
-            Помогаю найти работу,<br class="hidden sm:block"> от которой не тошнит
+        <div class="flex justify-between items-end mt-4">
+          <span class="label text-white/30">2026</span>
+          <span class="text-white/40 text-2xl">↘</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Approach -->
+      <div class="card bg-white p-6 sm:p-8 flex flex-col justify-between min-h-[420px] md:min-h-[520px]">
+        <div>
+          <h2 class="font-serif font-900 text-4xl sm:text-5xl tracking-tight leading-[0.9] mb-2">
+            НЕ КОУ<br>ЧИНГ.
+          </h2>
+          <span class="text-2xl text-dark/30">↙</span>
+        </div>
+        <div class="space-y-4">
+          <p class="text-sm leading-relaxed text-dark/70 uppercase tracking-wide">
+            Работаю с карьерой как с проектом. Анализ, стратегия, конкретные шаги. Никаких мотивационных речей.
           </p>
+          <div class="w-full h-px bg-dark/10"></div>
+          <p class="text-sm leading-relaxed text-dark/70 uppercase tracking-wide">
+            Результат — план действий с дедлайнами и пониманием рынка.
+          </p>
+        </div>
+        <div class="flex justify-between items-end mt-6">
+          <span class="label text-muted">О подходе</span>
+          <span class="label text-muted">Системный метод</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Quote / editorial -->
+      <div class="card bg-warm p-6 sm:p-8 flex flex-col justify-between min-h-[420px] md:min-h-[520px]">
+        <div class="flex justify-between items-start">
+          <span class="label text-dark/40">Философия</span>
+          <span class="label text-dark/40">↗</span>
+        </div>
+        <div>
+          <p class="font-serif italic text-2xl sm:text-3xl leading-snug text-dark/80 mb-6">
+            «Сотни кейсов: от "ненавижу работу, но боюсь уйти" до "хочу в IT, но не знаю как"»
+          </p>
+          <div class="w-12 h-px bg-accent"></div>
+        </div>
+        <div class="flex justify-between items-end">
+          <span class="label text-dark/40">За плечами — опыт</span>
+          <span class="label text-dark/40">2019–2026</span>
         </div>
       </div>
     </div>
-    <div class="divider mt-10"></div>
-  </section>
 
-  <!-- О ПОДХОДЕ -->
-  <section class="px-4 sm:px-6 lg:px-8 py-20 sm:py-28 max-w-7xl mx-auto">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-      <div class="lg:col-span-4 reveal">
-        <p class="label mb-4">О подходе</p>
-        <h2 class="font-serif font-700 text-heading text-dark">
-          Это не коучинг
-        </h2>
-      </div>
-      <div class="lg:col-span-7 lg:col-start-6 space-y-8 reveal">
-        <div class="border-l-2 border-accent pl-6">
-          <p class="text-lg sm:text-xl leading-relaxed text-dark/80">
-            Никаких мотивационных речей и «найди своё предназначение».
-            Я работаю с карьерой как с проектом: анализ, стратегия, конкретные шаги.
-          </p>
-        </div>
-        <div class="border-l-2 border-dark/10 pl-6">
-          <p class="text-lg sm:text-xl leading-relaxed text-dark/80">
-            За плечами — сотни кейсов: от «ненавижу свою работу, но боюсь уйти»
-            до «хочу в IT, но не знаю как». Системный подход вместо волшебных таблеток.
-          </p>
-        </div>
-        <div class="border-l-2 border-dark/10 pl-6">
-          <p class="text-lg sm:text-xl leading-relaxed text-dark/80">
-            Результат — не абстрактная «ясность», а план действий
-            с дедлайнами, приоритетами и пониманием рынка.
-          </p>
-        </div>
-      </div>
-    </div>
-    <div class="divider mt-20"></div>
-  </section>
+    <!-- ROW 2: FOR WHOM -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mb-3 sm:mb-4 reveal">
 
-  <!-- ДЛЯ КОГО -->
-  <section class="px-4 sm:px-6 lg:px-8 py-20 sm:py-28 max-w-7xl mx-auto">
-    <div class="reveal">
-      <p class="label mb-4">Для кого</p>
-      <h2 class="font-serif font-700 text-heading text-dark mb-14">
-        Три типичных<br class="hidden sm:block"> сценария
-      </h2>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-      <!-- Card 1 -->
-      <div class="card-hover border border-dark/10 p-8 sm:p-10 reveal cursor-pointer">
-        <span class="font-serif text-6xl sm:text-7xl font-700 text-accent/20 block mb-4">01</span>
-        <h3 class="font-serif text-xl sm:text-2xl font-700 text-dark mb-4">
-          «Ненавижу свою<br>работу»
-        </h3>
-        <p class="text-base text-muted leading-relaxed">
-          22–35 лет. Ходите на работу как на каторгу.
-          Понимаете, что так нельзя, но менять страшно — ипотека, обязательства, «а вдруг будет хуже».
-        </p>
-      </div>
-
-      <!-- Card 2 -->
-      <div class="card-hover border border-dark/10 p-8 sm:p-10 md:-mt-8 reveal cursor-pointer">
-        <span class="font-serif text-6xl sm:text-7xl font-700 text-accent/20 block mb-4">02</span>
-        <h3 class="font-serif text-xl sm:text-2xl font-700 text-dark mb-4">
-          «Хочу сменить<br>направление»
-        </h3>
-        <p class="text-base text-muted leading-relaxed">
-          Чувствуете потолок. Текущая сфера больше не драйвит.
-          Хотите в другую индустрию, но не понимаете, как конвертировать свой опыт.
-        </p>
-      </div>
-
-      <!-- Card 3 -->
-      <div class="card-hover border border-dark/10 p-8 sm:p-10 reveal cursor-pointer">
-        <span class="font-serif text-6xl sm:text-7xl font-700 text-accent/20 block mb-4">03</span>
-        <h3 class="font-serif text-xl sm:text-2xl font-700 text-dark mb-4">
-          «Не знаю, с чего<br>начать»
-        </h3>
-        <p class="text-base text-muted leading-relaxed">
-          После универа, после декрета, после переезда.
-          Нет понимания рынка, нет стратегии, резюме не работает, собеседования проваливаются.
-        </p>
-      </div>
-    </div>
-    <div class="divider mt-20"></div>
-  </section>
-
-  <!-- КАК ЭТО РАБОТАЕТ -->
-  <section class="px-4 sm:px-6 lg:px-8 py-20 sm:py-28 max-w-7xl mx-auto">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-      <div class="lg:col-span-4 reveal">
-        <p class="label mb-4">Процесс</p>
-        <h2 class="font-serif font-700 text-heading text-dark">
-          Три шага
-        </h2>
-      </div>
-      <div class="lg:col-span-7 lg:col-start-6 reveal">
-        <!-- Step 1 -->
-        <div class="flex gap-6 sm:gap-8 pb-10 border-b border-dark/10">
-          <span class="font-serif text-5xl sm:text-6xl font-700 text-accent shrink-0 leading-none">01</span>
+      <!-- Card 4: Year / editorial element -->
+      <div class="card bg-white p-6 sm:p-8 flex flex-col justify-between min-h-[420px] md:min-h-[520px]">
+        <div class="flex justify-between items-start">
           <div>
-            <h3 class="font-serif text-xl sm:text-2xl font-700 text-dark mb-2">Диагностика</h3>
-            <p class="text-base text-muted leading-relaxed">
-              Разбираем текущую ситуацию: опыт, навыки, ценности, ограничения.
-              Выясняем, что на самом деле не так и куда вы хотите попасть.
+            <span class="label text-muted block">Для кого</span>
+            <span class="label text-muted block mt-1">Три сценария</span>
+          </div>
+          <span class="label text-muted">01</span>
+        </div>
+        <div class="my-auto">
+          <p class="font-mono text-xs text-muted tracking-wider mb-2">22–35 ЛЕТ</p>
+          <h3 class="font-serif font-900 text-6xl sm:text-7xl lg:text-8xl leading-[0.85] tracking-tight">
+            2026<span class="text-accent">&copy;</span>
+          </h3>
+          <p class="font-mono text-xs text-muted tracking-wider mt-3">КАРЬЕРА &middot; СТРАТЕГИЯ</p>
+        </div>
+        <div>
+          <p class="font-serif italic text-lg text-dark/60 mb-4">
+            Ненавижу свою работу, но менять страшно
+          </p>
+          <span class="text-outline font-serif font-900 text-3xl sm:text-4xl tracking-tight leading-none">
+            ПЕРЕМЕНЫ
+          </span>
+        </div>
+      </div>
+
+      <!-- Card 5: Dark card - scenario 2 -->
+      <div class="card bg-dark text-white p-6 sm:p-8 flex flex-col justify-between min-h-[420px] md:min-h-[520px]">
+        <div class="flex justify-between items-start">
+          <span class="label text-white/30">02</span>
+          <span class="label text-white/30">Сценарий</span>
+        </div>
+        <div class="my-auto text-center">
+          <p class="label text-white/40 mb-4">Чувствуете потолок</p>
+          <h3 class="font-serif font-700 text-xl sm:text-2xl leading-snug text-white/90">
+            Хотите в другую<br>индустрию, но не<br>понимаете, как<br>конвертировать опыт
+          </h3>
+          <p class="label text-white/40 mt-4">Текущая сфера не драйвит</p>
+        </div>
+        <div class="flex justify-between items-end">
+          <a href="#cta" class="arrow-link label text-white/50 cursor-pointer hover:text-accent transition-colors duration-200">
+            Смена направления <span class="text-lg">↗</span>
+          </a>
+          <span class="label text-white/30">Кейс</span>
+        </div>
+      </div>
+
+      <!-- Card 6: Scenario 3 -->
+      <div class="card bg-white p-6 sm:p-8 flex flex-col justify-between min-h-[420px] md:min-h-[520px]">
+        <div class="flex justify-between items-start">
+          <span class="label text-muted">03</span>
+          <span class="label text-muted">Сценарий</span>
+        </div>
+        <div>
+          <h3 class="font-serif font-900 text-3xl sm:text-4xl lg:text-5xl leading-[0.9] tracking-tight mb-4">
+            НЕ ЗНАЮ,<br>С ЧЕГО<br>НАЧАТЬ
+          </h3>
+          <div class="w-full h-px bg-dark/10 my-4"></div>
+          <p class="text-sm text-muted leading-relaxed uppercase tracking-wide">
+            После универа, после декрета, после переезда. Нет стратегии, резюме не работает, собеседования проваливаются.
+          </p>
+        </div>
+        <div class="flex justify-between items-end mt-4">
+          <a href="#cta" class="arrow-link label text-dark/50 cursor-pointer hover:text-accent transition-colors duration-200">
+            Записаться <span class="text-lg">↗</span>
+          </a>
+          <span class="label text-muted">Старт карьеры</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 3: PROCESS + REVIEWS -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mb-3 sm:mb-4 reveal">
+
+      <!-- Card 7: Process - 3 steps -->
+      <div class="card bg-dark text-white p-6 sm:p-8 flex flex-col justify-between min-h-[420px] md:min-h-[520px]">
+        <div class="flex justify-between items-start">
+          <span class="label text-white/30">Процесс</span>
+          <span class="label text-accent">3 шага</span>
+        </div>
+        <div class="space-y-6 my-auto">
+          <div>
+            <div class="flex items-baseline gap-3 mb-1">
+              <span class="font-serif font-700 text-3xl sm:text-4xl text-accent">01</span>
+              <span class="font-serif font-700 text-lg sm:text-xl">Диагностика</span>
+            </div>
+            <p class="text-xs text-white/40 uppercase tracking-wider pl-12 sm:pl-14">
+              Опыт, навыки, ценности, ограничения
+            </p>
+          </div>
+          <div class="text-accent text-center text-xl">↓</div>
+          <div>
+            <div class="flex items-baseline gap-3 mb-1">
+              <span class="font-serif font-700 text-3xl sm:text-4xl text-accent">02</span>
+              <span class="font-serif font-700 text-lg sm:text-xl">Стратегия</span>
+            </div>
+            <p class="text-xs text-white/40 uppercase tracking-wider pl-12 sm:pl-14">
+              Позиции, рынок, резюме, подготовка
+            </p>
+          </div>
+          <div class="text-accent text-center text-xl">↓</div>
+          <div>
+            <div class="flex items-baseline gap-3 mb-1">
+              <span class="font-serif font-700 text-3xl sm:text-4xl text-accent">03</span>
+              <span class="font-serif font-700 text-lg sm:text-xl">Сопровождение</span>
+            </div>
+            <p class="text-xs text-white/40 uppercase tracking-wider pl-12 sm:pl-14">
+              Рядом до оффера, корректировки, разбор
             </p>
           </div>
         </div>
-
-        <!-- Arrow -->
-        <div class="py-4 pl-4 text-accent text-2xl">↓</div>
-
-        <!-- Step 2 -->
-        <div class="flex gap-6 sm:gap-8 pb-10 border-b border-dark/10">
-          <span class="font-serif text-5xl sm:text-6xl font-700 text-accent shrink-0 leading-none">02</span>
-          <div>
-            <h3 class="font-serif text-xl sm:text-2xl font-700 text-dark mb-2">Стратегия</h3>
-            <p class="text-base text-muted leading-relaxed">
-              Формируем план: целевые позиции, рынок, позиционирование,
-              резюме, сопроводительные, подготовка к собеседованиям.
-            </p>
-          </div>
-        </div>
-
-        <!-- Arrow -->
-        <div class="py-4 pl-4 text-accent text-2xl">↓</div>
-
-        <!-- Step 3 -->
-        <div class="flex gap-6 sm:gap-8">
-          <span class="font-serif text-5xl sm:text-6xl font-700 text-accent shrink-0 leading-none">03</span>
-          <div>
-            <h3 class="font-serif text-xl sm:text-2xl font-700 text-dark mb-2">Сопровождение</h3>
-            <p class="text-base text-muted leading-relaxed">
-              Иду рядом, пока не выйдете на оффер. Корректируем стратегию,
-              разбираем отказы, готовимся к каждому следующему этапу.
-            </p>
-          </div>
+        <div class="flex justify-between items-end">
+          <span class="label text-white/30">Метод</span>
+          <span class="label text-white/30">Системный</span>
         </div>
       </div>
-    </div>
-    <div class="divider mt-20"></div>
-  </section>
 
-  <!-- ОТЗЫВЫ -->
-  <section class="px-4 sm:px-6 lg:px-8 py-20 sm:py-28 max-w-7xl mx-auto">
-    <div class="reveal">
-      <p class="label mb-4">Отзывы</p>
-      <h2 class="font-serif font-700 text-heading text-dark mb-14">
-        Что говорят<br class="hidden sm:block"> клиенты
-      </h2>
-    </div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8">
-      <!-- Review 1 -->
-      <div class="lg:col-span-5 reveal">
-        <blockquote class="border-l-2 border-accent pl-6 sm:pl-8">
-          <p class="font-serif italic text-xl sm:text-2xl text-dark leading-relaxed mb-6">
-            «Пришла с запросом "хочу уволиться, но не знаю куда".
-            Через два месяца вышла на позицию продакта в финтех.
-            Влад не мотивирует — он структурирует хаос в голове.»
+      <!-- Card 8: Review 1 -->
+      <div class="card bg-warm p-6 sm:p-8 flex flex-col justify-between min-h-[420px] md:min-h-[520px]">
+        <div class="flex justify-between items-start">
+          <span class="label text-dark/40">Отзыв</span>
+          <span class="label text-dark/40">01 / 03</span>
+        </div>
+        <div class="my-auto">
+          <p class="font-serif italic text-xl sm:text-2xl leading-snug text-dark mb-6">
+            «Пришла с запросом "хочу уволиться, но не знаю куда". Через два месяца вышла на позицию продакта в финтех.»
           </p>
-          <footer>
-            <span class="font-sans text-sm font-500 text-dark">Анна К.</span>
-            <span class="label ml-3">Продакт-менеджер, 28 лет</span>
-          </footer>
-        </blockquote>
+          <div class="w-12 h-px bg-accent mb-4"></div>
+          <p class="font-sans text-sm font-500 text-dark">Анна К.</p>
+          <p class="label text-dark/40 mt-1">Продакт-менеджер, 28 лет</p>
+        </div>
+        <div class="flex justify-between items-end">
+          <span class="label text-dark/30">Финтех</span>
+          <span class="label text-dark/30">2 месяца</span>
+        </div>
       </div>
 
-      <!-- Review 2 -->
-      <div class="lg:col-span-5 lg:col-start-7 lg:mt-16 reveal">
-        <blockquote class="border-l-2 border-accent pl-6 sm:pl-8">
-          <p class="font-serif italic text-xl sm:text-2xl text-dark leading-relaxed mb-6">
-            «Десять лет в продажах. Думал, что застрял навсегда.
-            Влад показал, как мой опыт переводится в совершенно другие сферы.
-            Сейчас руковожу командой в EdTech.»
+      <!-- Card 9: Review 2 + CTA -->
+      <div class="card bg-white p-6 sm:p-8 flex flex-col justify-between min-h-[420px] md:min-h-[520px]">
+        <div class="flex justify-between items-start">
+          <span class="label text-muted">Отзыв</span>
+          <span class="label text-muted">02 / 03</span>
+        </div>
+        <div class="my-auto">
+          <p class="font-serif italic text-xl sm:text-2xl leading-snug text-dark mb-6">
+            «Десять лет в продажах. Думал, что застрял навсегда. Влад показал, как мой опыт переводится в другие сферы.»
           </p>
-          <footer>
-            <span class="font-sans text-sm font-500 text-dark">Дмитрий Р.</span>
-            <span class="label ml-3">Head of Sales, 33 года</span>
-          </footer>
-        </blockquote>
+          <div class="w-12 h-px bg-dark/20 mb-4"></div>
+          <p class="font-sans text-sm font-500 text-dark">Дмитрий Р.</p>
+          <p class="label text-muted mt-1">Head of Sales → EdTech, 33 года</p>
+        </div>
+        <div class="flex justify-between items-end">
+          <span class="label text-muted">EdTech</span>
+          <span class="label text-muted">Смена сферы</span>
+        </div>
       </div>
+    </div>
 
-      <!-- Review 3 -->
-      <div class="lg:col-span-6 lg:col-start-4 reveal">
-        <blockquote class="border-l-2 border-dark/20 pl-6 sm:pl-8 mt-10 lg:mt-4">
-          <p class="font-serif italic text-xl sm:text-2xl text-dark leading-relaxed mb-6">
-            «После декрета казалось, что рынок ушёл вперёд без меня.
-            С Владом пересобрала резюме, прошла четыре собеседования
-            и выбирала между двумя офферами.»
+    <!-- ROW 4: REVIEW 3 + CTA -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 mb-3 sm:mb-4 reveal">
+
+      <!-- Card 10: Review 3 -->
+      <div class="card bg-dark text-white p-6 sm:p-8 flex flex-col justify-between min-h-[420px] md:min-h-[520px]">
+        <div class="flex justify-between items-start">
+          <span class="label text-white/30">Отзыв</span>
+          <span class="label text-white/30">03 / 03</span>
+        </div>
+        <div class="my-auto">
+          <p class="font-serif italic text-xl sm:text-2xl leading-snug text-white/90 mb-6">
+            «После декрета казалось, что рынок ушёл вперёд без меня. Пересобрала резюме и выбирала между двумя офферами.»
           </p>
-          <footer>
-            <span class="font-sans text-sm font-500 text-dark">Мария С.</span>
-            <span class="label ml-3">Маркетолог, 31 год</span>
-          </footer>
-        </blockquote>
+          <div class="w-12 h-px bg-accent mb-4"></div>
+          <p class="font-sans text-sm font-500 text-white/80">Мария С.</p>
+          <p class="label text-white/40 mt-1">Маркетолог, 31 год</p>
+        </div>
+        <div class="flex justify-between items-end">
+          <span class="label text-white/30">Маркетинг</span>
+          <span class="label text-white/30">2 оффера</span>
+        </div>
       </div>
-    </div>
-    <div class="divider mt-20"></div>
-  </section>
 
-  <!-- CTA -->
-  <section class="px-4 sm:px-6 lg:px-8 py-24 sm:py-36 max-w-7xl mx-auto">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end reveal">
-      <div class="lg:col-span-8">
-        <p class="label mb-6">Следующий шаг</p>
-        <h2 class="font-serif font-900 text-display tracking-tight text-dark">
-          Запишитесь<br>на диагностику
-        </h2>
-        <p class="font-serif italic text-subheading text-muted mt-6 max-w-xl">
-          Бесплатно. 30 минут. Разберём вашу ситуацию
-          и поймём, чем я могу помочь.
-        </p>
+      <!-- Card 11: Big CTA -->
+      <div class="card bg-white p-6 sm:p-8 flex flex-col justify-between min-h-[420px] md:min-h-[520px]" id="cta">
+        <div class="flex justify-between items-start">
+          <span class="label text-muted">Следующий шаг</span>
+          <span class="label text-accent">Бесплатно</span>
+        </div>
+        <div class="my-auto">
+          <h2 class="font-serif font-900 text-4xl sm:text-5xl lg:text-6xl leading-[0.85] tracking-tight mb-4">
+            ДИАГНО<br>СТИКА
+          </h2>
+          <p class="text-sm text-muted uppercase tracking-wider leading-relaxed mb-6">
+            30 минут. Разберём вашу ситуацию и поймём, чем могу помочь.
+          </p>
+          <a href="https://t.me/vladpetrov" target="_blank" rel="noopener noreferrer"
+             class="group inline-flex items-center gap-3 bg-accent text-white font-sans font-500 text-sm
+                    uppercase tracking-wider px-6 py-3.5 hover:bg-dark transition-colors duration-200 cursor-pointer">
+            Написать в Telegram
+            <span class="text-lg transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-0.5">↗</span>
+          </a>
+        </div>
+        <div class="flex justify-between items-end">
+          <span class="label text-muted">@vladpetrov</span>
+          <span class="label text-muted">Telegram</span>
+        </div>
       </div>
-      <div class="lg:col-span-3 lg:col-start-10 lg:pb-4">
-        <a href="https://t.me/vladpetrov" target="_blank" rel="noopener noreferrer"
-           class="group inline-flex items-center gap-3 bg-accent text-white font-sans font-500 text-base
-                  px-8 py-4 hover:bg-dark transition-colors duration-200 cursor-pointer">
-          Написать в Telegram
-          <span class="text-xl transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-0.5">↗</span>
-        </a>
-      </div>
-    </div>
-  </section>
 
-  <!-- FOOTER -->
-  <footer class="px-4 sm:px-6 lg:px-8 py-8 max-w-7xl mx-auto">
-    <div class="divider mb-8"></div>
-    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-      <span class="label">© 2026 Влад Петров</span>
-      <div class="flex gap-6">
-        <a href="https://t.me/vladpetrov" target="_blank" rel="noopener noreferrer"
-           class="label hover:text-accent transition-colors duration-200 cursor-pointer">
-          Telegram ↗
-        </a>
-        <a href="mailto:vlad@example.com"
-           class="label hover:text-accent transition-colors duration-200 cursor-pointer">
-          Email ↗
-        </a>
+      <!-- Card 12: Closing editorial -->
+      <div class="card bg-warm p-6 sm:p-8 flex flex-col justify-between min-h-[420px] md:min-h-[520px]">
+        <div class="flex justify-between items-start">
+          <span class="label text-dark/40">© 2026</span>
+          <span class="label text-dark/40">Влад Петров</span>
+        </div>
+        <div class="my-auto text-center">
+          <p class="label text-dark/30 mb-3">Карьерный консультант</p>
+          <h3 class="font-serif font-900 text-3xl sm:text-4xl tracking-tight leading-[0.9] mb-1">
+            ОДИН ДЕНЬ,
+          </h3>
+          <h3 class="font-serif font-900 text-3xl sm:text-4xl tracking-tight leading-[0.9] mb-2">
+            ОДНА <span class="text-accent">СТРАТЕГИЯ</span>
+          </h3>
+          <p class="font-serif italic text-base text-dark/50 mt-3">
+            с&nbsp; Влад Петров <span class="text-lg">↗</span>
+          </p>
+        </div>
+        <div class="flex justify-center gap-8 items-end">
+          <a href="https://t.me/vladpetrov" target="_blank" rel="noopener noreferrer"
+             class="arrow-link label text-dark/40 cursor-pointer hover:text-accent transition-colors duration-200">
+            Telegram <span class="text-base">↗</span>
+          </a>
+          <a href="mailto:vlad@example.com"
+             class="arrow-link label text-dark/40 cursor-pointer hover:text-accent transition-colors duration-200">
+            Email <span class="text-base">↗</span>
+          </a>
+        </div>
       </div>
     </div>
-  </footer>
+
+  </div>
 
   <!-- Scroll reveal -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
+        entries.forEach((entry, i) => {
           if (entry.isIntersecting) {
+            const cards = entry.target.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+              card.style.opacity = '0';
+              card.style.transform = 'translateY(30px)';
+              card.style.transition = `opacity 0.7s cubic-bezier(0.16,1,0.3,1) ${index * 0.1}s, transform 0.7s cubic-bezier(0.16,1,0.3,1) ${index * 0.1}s`;
+              requestAnimationFrame(() => {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+              });
+            });
             entry.target.classList.add('visible');
           }
         });
-      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
 
       document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     });
